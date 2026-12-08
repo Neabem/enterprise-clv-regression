@@ -1,8 +1,8 @@
 # 🏢 Enterprise Customer Lifetime Value (CLV) & Revenue Forecasting
 
-An end-to-end Machine Learning regression and explainability pipeline engineered to forecast corporate annual contract value and customer expansion spend.
+A regression and explainability pipeline that forecasts corporate annual contract value and account expansion spend.
 
-This repository demonstrates a complete enterprise workflow: extracting and aggregating records across a 5-table relational SQLite schema via Common Table Expressions (CTEs), conducting visual exploratory data analysis, preventing target leakage with a Scikit-Learn `ColumnTransformer` (incorporating `RobustScaler` and `SimpleImputer`), benchmarking linear and regularized estimators (Ridge $L_2$, Lasso $L_1$) against gradient boosted decision trees (`XGBRegressor`), executing 5-fold cross-validated hyperparameter optimization (`RandomizedSearchCV`), diagnosing sample efficiency with empirical Learning Curves, executing rigorous residual error diagnostics ($y=x$ and $e=0$), interpreting predictions via SHAP (Shapley Additive exPlanations), and deploying an interactive web application (`clv_app.py`) with Streamlit.
+I pulled account, contract, usage, and support records across five SQLite tables using Common Table Expressions (CTEs), scaled skewed telemetry with `RobustScaler` inside a leak-free `ColumnTransformer`, benchmarked Ridge ($L_2$) and Lasso ($L_1$) linear models against `XGBRegressor` with 5-fold `RandomizedSearchCV`, checked residual spread ($y=x$ and $e=0$), and built an interactive Streamlit app (`clv_app.py`) with live SHAP waterfall plots.
 
 ---
 
@@ -22,7 +22,7 @@ This repository demonstrates a complete enterprise workflow: extracting and aggr
 The analytical dataset is partitioned across 5 normalized relational tables representing 2,500 corporate accounts:
 1. `accounts`: Primary key `account_id`, `company_name`, `industry`, `company_size`, `region`, `contract_tier`, `created_date`.
 2. `contract_metrics`: Account tenure (`tenure_months`), allocated `seat_licenses`, baseline annual recurring revenue (`base_arr`), negotiated `discount_pct`, `payment_terms`, and dedicated account manager flag (`has_dedicated_success_manager`).
-3. `product_telemetry`: Monthly active users (`monthly_active_users`), monthly API utilization (`api_call_volume_thousands`), cloud storage usage (`storage_gb`), platform feature score (`feature_adoption_score`), and active tool integrations count (`integrations_count`).
+3. `product_telemetry`: Monthly active users (`monthly_active_users`), monthly API volume (`api_call_volume_thousands`), cloud storage usage (`storage_gb`), platform feature score (`feature_adoption_score`), and active tool integrations count (`integrations_count`).
 4. `support_and_satisfaction`: Historical support burden (`support_tickets_count`), mean time to resolution (`avg_resolution_hours`), manager escalations (`escalations_count`), client survey rating (`nps_score`), and open tickets (`unresolved_tickets`).
 5. `clv_targets`: Target continuous outcome variable (`target_annual_clv_spend`).
 
@@ -41,14 +41,14 @@ The analytical dataset is partitioned across 5 normalized relational tables repr
 
 ## 🔍 Model Explainability & Residual Diagnostics
 
-* **Residual Diagnostics:** Evaluated on an unseen 20% test partition. Actual vs. Predicted scatter strictly follows the ideal $y = x$ trajectory across both mid-market and enterprise VIP tiers. Residuals ($e = y - \hat{y}$) are symmetrically centered around \$0 with no heteroscedastic fanning, proving uniform error variance across all account scales.
-* **SHAP Global Drivers:** Feature attribution reveals that baseline contract magnitude (`base_arr`), monthly API call volume (`api_call_volume_thousands`), and dedicated CSM support provide the highest positive dollar lift. Conversely, high ticket escalations and steep discount percentages apply immediate negative penalties.
+* **Residual Diagnostics:** Evaluated on an unseen 20% test split. Predicted spend tracks the $y = x$ line from mid-market contracts up to enterprise tiers, and residuals ($e = y - \hat{y}$) stay centered near \$0 without megaphone fanning across account sizes.
+* **SHAP Global Drivers:** Baseline contract size (`base_arr`), monthly API volume (`api_call_volume_thousands`), and dedicated CSM support raise predicted CLV most. High ticket escalations and steep discounts pull predictions down.
 
 ---
 
 ## 🚀 Interactive Streamlit Application (`clv_app.py`)
 
-The production pipeline is serialized using `joblib` into `enterprise_clv_pipeline.joblib`. An interactive web application provides enterprise account managers with real-time value scoring and local explainability:
+The trained pipeline and preprocessor are saved in `enterprise_clv_pipeline.joblib`, and `clv_app.py` exposes real-time scoring and SHAP inspection in Streamlit:
 
 ```bash
 # Launch the live application
@@ -56,7 +56,7 @@ cd enterprise-clv-regression
 streamlit run clv_app.py
 ```
 
-### Key UI Features:
+### What `clv_app.py` Includes:
 * **Interactive Telemetry Sliders:** Adjust seat count, API consumption, storage, and platform adoption.
 * **Cached In-Memory Inference:** Zero-latency scoring via `@st.cache_resource`.
 * **Embedded SHAP Waterfall Plot:** Visualizes the exact positive and negative dollar drivers pushing that specific account's valuation above or below baseline expected revenue.
@@ -65,6 +65,6 @@ streamlit run clv_app.py
 
 ## 👤 Author & Credentials
 * **Engineer:** Omosaiye Nehemiah
-* **Degree:** BTech in Mathematics (4.30/5.00 CGPA, Second Class Upper) | Federal University of Technology Owerri (FUTO)
+* **Degree:** BTech in Mathematics (4.25/5.00 CGPA, Second Class Upper) | Federal University of Technology Owerri (FUTO)
 * **GitHub:** [@Neabem](https://github.com/Neabem)
 * **LinkedIn:** [linkedin.com/in/omosaiye-nehemiah-783a44288](https://www.linkedin.com/in/omosaiye-nehemiah-783a44288?utm_source=share_via&utm_content=profile&utm_medium=member_ios)
