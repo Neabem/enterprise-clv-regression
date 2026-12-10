@@ -63,8 +63,8 @@ streamlit run clv_app.py
 
 ---
 
-## 👤 Author & Credentials
-* **Engineer:** Omosaiye Nehemiah
-* **Degree:** BTech in Mathematics (4.25/5.00 CGPA, Second Class Upper) | Federal University of Technology Owerri (FUTO)
+## 👤 Author
+* **Omosaiye Nehemiah**
+* **Portfolio:** [neabem.github.io](https://neabem.github.io)
 * **GitHub:** [@Neabem](https://github.com/Neabem)
-* **LinkedIn:** [linkedin.com/in/omosaiye-nehemiah-783a44288](https://www.linkedin.com/in/omosaiye-nehemiah-783a44288?utm_source=share_via&utm_content=profile&utm_medium=member_ios)
+* **LinkedIn:** [linkedin.com/in/omosaiye-nehemiah-783a44288](https://www.linkedin.com/in/omosaiye-nehemiah-783a44288)
